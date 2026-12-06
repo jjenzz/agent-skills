@@ -63,6 +63,16 @@ All rules are mandatory. Apply them together. When rules conflict, follow the pr
 - Use `match()` or `matchAll()` for regular-expression handling.
 - Do not use stateful regular-expression iteration that depends on mutable `lastIndex`.
 
+## React
+
+Follow [You Might Not Need an Effect](https://react.dev/learn/you-might-not-need-an-effect).
+
+- Derive values from props and state during render; do not sync them into state with an effect. Use `useMemo` only for measured expensive calculations.
+- Handle work caused by a user interaction, including notifying parents, in the event handler that caused it.
+- Reset a component's state by changing its `key`, not with an effect.
+- Use `useEffect` or `useLayoutEffect` only as a last resort to synchronise with an external system.
+- Use `useSyncExternalStore` to sync with existing external non-React code only.
+
 ## Tests
 
 - Add or update tests only for changes affecting user-visible behaviour, public contracts, error handling, diagnostics, required edge cases, or logic with known regression risk.
