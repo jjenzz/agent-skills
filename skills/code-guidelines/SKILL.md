@@ -55,6 +55,7 @@ All rules are mandatory. Apply them together. When rules conflict, follow the pr
 - Use `if` for asymmetric decisions.
 - Use `switch` for symmetric cases over one finite discriminant.
 - Use polymorphism or strategies when branches implement distinct algorithms or have independent reasons to change.
+- Do not use a boolean parameter to choose between behaviours. Pass a boolean only when it is state the function needs.
 - When the same business field is branched on repeatedly, evaluate a shared abstraction and apply the duplication rule before creating it.
 - Always validate and normalise external data at system boundaries.
 - Use the simplest algorithm and control flow that meet the requirements and expected data scale.
