@@ -1,6 +1,6 @@
 ---
 name: code-guidelines
-description: Apply maintainable coding standards for correctness, simplicity, consistency, design, naming, abstraction, control flow, complexity, and testing. Use when implementing features, fixing bugs, refactoring code, or reviewing proposed code changes in any language or framework.
+description: Apply maintainable coding standards for correctness, simplicity, consistency, design, file structure, naming, abstraction, control flow, complexity, and testing. Use when implementing features, fixing bugs, refactoring code, or reviewing proposed code changes in any language or framework.
 ---
 
 # Code Guidelines
@@ -31,6 +31,30 @@ All rules are mandatory. Apply them together. When rules conflict, follow the pr
 - Use APIs as intended and within their explicit contracts; do not exploit internal timing, ordering, or mutation to make them fit another purpose.
 - Implement current requirements only; do not solve hypothetical problems.
 - Handle an edge case only when supported by requirements, documented behaviour, observed usage, production evidence, or realistic failure modes.
+
+## File Structure
+
+- Make files read like a blog post: put the primary function, component or class first, then its supporting code in the order the reader meets it.
+- Within each supporting section, put the main function or type before its helpers. Keep constants and types in the section that uses them.
+- Start each section with a titled block comment:
+
+  ```ts
+  /* -------------------------------------------------------------------------------------------------
+   * createCss
+   * -----------------------------------------------------------------------------------------------*/
+  ```
+
+- Export at the bottom of the file, after a divider. Do not export inline.
+
+  ```ts
+  /* ---------------------------------------------------------------------------------------------- */
+
+  export { createCss, css };
+  export type { TokenamiCSS, Variants };
+  ```
+
+- Initialise module-level values before any code that uses them while the file loads.
+- Do not reorder existing files as part of unrelated changes.
 
 ## Naming and Code Comments
 
