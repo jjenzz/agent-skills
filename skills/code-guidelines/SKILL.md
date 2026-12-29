@@ -44,7 +44,7 @@ All rules are mandatory. Apply them together. When rules conflict, follow the pr
    * -----------------------------------------------------------------------------------------------*/
   ```
 
-- Export at the bottom of the file, after a divider. Do not export inline.
+- Export at the bottom of the file, after a divider, so its public contract is visible at a glance. Do not export inline.
 
   ```ts
   /* ---------------------------------------------------------------------------------------------- */
