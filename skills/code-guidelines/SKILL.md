@@ -68,7 +68,7 @@ All rules are mandatory. Apply them together. When rules conflict, follow the pr
 - Make files read like a blog post: put the primary function, component or class first, then its supporting code in the order the reader meets it.
 - Within each supporting section, put the main function or type before its helpers.
 - Keep constants and types in the section that uses them.
-- Start each section with a three-line block comment: `/* ---`, ` * sectionName`, ` * ---*/`. Extend the dashes so the first and last lines are 100 characters wide.
+- Start each section with a banner comment: the section name on its own line between two lines of dashes, 100 characters wide. Open with `/* ---` and close with ` * --- */`.
 - Export at the bottom of the file, after a one-line `/* --- */` divider of the same width, so its public contract is visible at a glance. Do not export inline.
 - Initialise module-level values before any code that uses them while the file loads.
 - Do not reorder existing files as part of unrelated changes.
